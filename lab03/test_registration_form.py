@@ -7,6 +7,8 @@ import pytest
 from pairwise import exhaustive_forms, pairwise_forms
 from registration_form import DROPDOWNS, submit
 
+FORMS = pairwise_forms()
+
 
 def pairs_in(forms):
     """Every pair of (field, value) choices that appears in the forms."""
@@ -14,7 +16,7 @@ def pairs_in(forms):
 
 
 @pytest.mark.parametrize(
-    "form", pairwise_forms(), ids=lambda form: "-".join(form.values())
+    "form", FORMS, ids=[f"row-{n}" for n in range(1, len(FORMS) + 1)]
 )
 def test_form_with_pairwise_values(form):
     part_time_in_hostel = (
@@ -27,12 +29,12 @@ def test_form_with_pairwise_values(form):
 
 
 def test_pairwise_covers_every_pair():
-    assert pairs_in(pairwise_forms()) == pairs_in(exhaustive_forms())
+    assert pairs_in(FORMS) == pairs_in(exhaustive_forms())
 
 
 def test_pairwise_needs_fewer_tests_than_exhaustive():
     assert len(exhaustive_forms()) == 4 * 3 * 2 * 2 * 2
-    assert len(pairwise_forms()) < len(exhaustive_forms())
+    assert len(FORMS) < len(exhaustive_forms())
 
 
 @pytest.mark.parametrize("field", DROPDOWNS)
