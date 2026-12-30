@@ -23,5 +23,7 @@ class OnlineOrder:
         """Move to the next state, or raise an error and stay put."""
         key = (self.state, event)
         if key not in self.TRANSITIONS:
-            raise InvalidTransitionError(f"cannot {event} a {self.state} order")
+            raise InvalidTransitionError(
+                f"cannot {event} a {self.state} order"
+            )
         self.state = self.TRANSITIONS[key]

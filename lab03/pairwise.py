@@ -10,7 +10,8 @@ FIELDS = list(DROPDOWNS)
 
 
 def pairwise_forms():
-    return [dict(zip(FIELDS, row)) for row in AllPairs(list(DROPDOWNS.values()))]
+    rows = AllPairs(list(DROPDOWNS.values()))
+    return [dict(zip(FIELDS, row)) for row in rows]
 
 
 def exhaustive_forms():

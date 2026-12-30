@@ -1,0 +1,15 @@
+digraph order {
+  rankdir=LR; nodesep=0.55; ranksep=0.75; dpi=200;
+  node [shape=box style=rounded fontname="Liberation Sans" fontsize=13 margin="0.18,0.1" penwidth=1.3];
+  edge [fontname="Liberation Sans" fontsize=12 arrowsize=0.8];
+  start [shape=circle style=filled fillcolor=black label="" width=0.18 fixedsize=true];
+  CANCELLED [peripheries=2]; RETURNED [peripheries=2];
+  start -> NEW;
+  NEW -> PAID [label=" pay "];
+  PAID -> SHIPPED [label=" ship "];
+  SHIPPED -> DELIVERED [label=" deliver "];
+  DELIVERED -> RETURNED [label=" return "];
+  NEW -> CANCELLED [label=" cancel "];
+  PAID -> CANCELLED [label=" cancel "];
+  {rank=same; PAID; CANCELLED}
+}
